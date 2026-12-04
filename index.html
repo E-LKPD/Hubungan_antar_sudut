@@ -75,6 +75,18 @@ th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-alig
 <div class="q"><div>Nama kelompok</div><input type="text" id="nama"></div>
 <div class="q"><div>Anggota kelompok</div><input type="text" id="kelas" placeholder="Tulis 3–4 nama, pisahkan dengan koma"></div>
 <div class="q"><div>Hari / tanggal</div><input type="text" id="tgl"></div>
+<h3>Bagaimana perasaanmu hari ini?</h3>
+<p class="hint">Klik salah satu emot.</p>
+<div class="emo" id="emo">
+<button type="button" data-e="🥰 Sangat senang" aria-pressed="false"><span>🥰</span>Sangat senang</button>
+<button type="button" data-e="😁 Senang" aria-pressed="false"><span>😁</span>Senang</button>
+<button type="button" data-e="😔 Kecewa" aria-pressed="false"><span>😔</span>Kecewa</button>
+<button type="button" data-e="😐 Biasa saja" aria-pressed="false"><span>😐</span>Biasa saja</button>
+<button type="button" data-e="😭 Sedih" aria-pressed="false"><span>😭</span>Sedih</button>
+<button type="button" data-e="😠 Kesal" aria-pressed="false"><span>😠</span>Kesal</button>
+</div>
+<input type="hidden" id="rasa" data-l="Perasaan siswa">
+<p id="rasaTeks" aria-live="polite"></p>
 </div>
 <div class="card">
 <h3>Tujuan Pembelajaran</h3>
