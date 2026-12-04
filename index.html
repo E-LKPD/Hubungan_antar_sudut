@@ -44,6 +44,10 @@ th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-alig
 .sc{overflow-x:auto}
 .hint{font-size:.85rem;color:var(--mut)}
 .res{margin-top:6px}
+.emo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:10px 0}
+.emo button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;font:inherit;color:var(--ink)}
+.emo button span{display:block;font-size:2.6rem;line-height:1.3}
+.emo button.pilih{border-color:var(--pri);background:#dbeafe;font-weight:700;transform:scale(1.05)}
 </style>
 </head>
 <body>
@@ -71,18 +75,6 @@ th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-alig
 <div class="q"><div>Nama kelompok</div><input type="text" id="nama"></div>
 <div class="q"><div>Anggota kelompok</div><input type="text" id="kelas" placeholder="Tulis 3–4 nama, pisahkan dengan koma"></div>
 <div class="q"><div>Hari / tanggal</div><input type="text" id="tgl"></div>
-<h3>Bagaimana perasaanmu hari ini?</h3>
-<p class="hint">Klik salah satu emot.</p>
-<div class="emo" id="emo">
-<button type="button" data-e="🥰 Sangat senang" aria-pressed="false"><span>🥰</span>Sangat senang</button>
-<button type="button" data-e="😁 Senang" aria-pressed="false"><span>😁</span>Senang</button>
-<button type="button" data-e="😔 Kecewa" aria-pressed="false"><span>😔</span>Kecewa</button>
-<button type="button" data-e="😐 Biasa saja" aria-pressed="false"><span>😐</span>Biasa saja</button>
-<button type="button" data-e="😭 Sedih" aria-pressed="false"><span>😭</span>Sedih</button>
-<button type="button" data-e="😠 Kesal" aria-pressed="false"><span>😠</span>Kesal</button>
-</div>
-<input type="hidden" id="rasa" data-l="Perasaan siswa">
-<p id="rasaTeks" aria-live="polite"></p>
 </div>
 <div class="card">
 <h3>Tujuan Pembelajaran</h3>
@@ -252,6 +244,18 @@ th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-alig
 <p>Periksa kembali penyelesaian kelompok dengan menjawab pertanyaan berikut.</p>
 <table><tr><th style="width:40%">Pertanyaan</th><th>Jawaban</th></tr>
 <tr><td>Langkah mana yang paling sulit dan bagaimana kami mengatasinya?</td><td><textarea data-l="Langkah tersulit dan cara mengatasinya"></textarea></td></tr></table>
+<h3>Bagaimana perasaanmu setelah belajar hari ini?</h3>
+<p class="hint">Klik salah satu emot.</p>
+<div class="emo" id="emo">
+<button type="button" data-e="🥰 Sangat senang" aria-pressed="false"><span>🥰</span>Sangat senang</button>
+<button type="button" data-e="😁 Senang" aria-pressed="false"><span>😁</span>Senang</button>
+<button type="button" data-e="😔 Kecewa" aria-pressed="false"><span>😔</span>Kecewa</button>
+<button type="button" data-e="😐 Biasa saja" aria-pressed="false"><span>😐</span>Biasa saja</button>
+<button type="button" data-e="😭 Sedih" aria-pressed="false"><span>😭</span>Sedih</button>
+<button type="button" data-e="😠 Kesal" aria-pressed="false"><span>😠</span>Kesal</button>
+</div>
+<input type="hidden" id="rasa" data-l="Perasaan siswa">
+<p id="rasaTeks" aria-live="polite"></p>
 <div class="btns"><button class="btn" onclick="saveRef()">💾 Simpan &amp; Kirim Semua Jawaban</button></div><div id="fbRef"></div>
 <p class="hint">Tombol ini mengirim semua jawaban dari seluruh tab beserta skor otomatis ke guru. Pastikan nama kelompok di tab Identitas sudah diisi.</p>
 </div>
@@ -351,6 +355,9 @@ function loadG(id,h){if(gd[id])return;gd[id]=1;const b=$(id);
   const fail=()=>{b.innerHTML=`<p style="padding:14px">GeoGebra belum dapat dimuat. Periksa koneksi internet.<br><button class="btn" onclick="gd['${id}']=0;loadG('${id}',${h})">Coba lagi</button></p>`};
   const run=()=>{try{b.innerHTML='';new GGBApplet({appName:'classic',width:Math.max(320,b.clientWidth||900),height:h,scaleContainerClass:'ggbfit',allowUpscale:false,showToolBar:true,showToolBarHelp:true,showMenuBar:true,showAlgebraInput:true,allowStyleBar:true,showResetIcon:true,showFullscreenButton:true,enableRightClick:true,enableLabelDrags:true,enableShiftDragZoom:true,language:'id'},true).inject(id)}catch(e){fail()}};
   if(window.GGBApplet)run();else{const s=document.createElement('script');s.src='https://www.geogebra.org/apps/deployggb.js';s.onload=run;s.onerror=fail;document.head.appendChild(s)}}
+
+/* emot perasaan */
+A('#emo button').forEach(b=>b.onclick=()=>{A('#emo button').forEach(x=>{x.classList.toggle('pilih',x==b);x.setAttribute('aria-pressed',x==b)});$('rasa').value=b.dataset.e;$('rasaTeks').textContent='Perasaanmu: '+b.dataset.e});
 
 /* kumpul & kirim jawaban */
 function lab(e){return e.dataset.l||(e.closest('.q')?e.closest('.q').firstElementChild.textContent:(e.previousElementSibling?e.previousElementSibling.textContent:''))}
